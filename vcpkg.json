@@ -6,6 +6,11 @@
         "tbb",
         "catch2",
         {
+            "name": "hdf5",
+            "default-features": false,
+            "features": ["zlib"]
+        },
+        {
             "name": "highfive",
             "default-features": false
         },
