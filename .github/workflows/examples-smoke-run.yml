@@ -41,6 +41,7 @@ jobs:
             -D CMAKE_CXX_COMPILER="$(which g++)" \
             -D CMAKE_TOOLCHAIN_FILE="${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" \
             -D BUILD_TESTING=OFF \
+            -D ELASTICA_BLAZE_CACHE_SIZE=6291456 \
             -D ELASTICA_BUILD_BENCHMARKS=OFF \
             -D ELASTICA_BUILD_EXAMPLES=ON \
             -D ELASTICA_BUILD_PYTHON_BINDINGS=ON
