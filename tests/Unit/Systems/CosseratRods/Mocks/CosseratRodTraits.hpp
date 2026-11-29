@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <functional>  // ref_wrapper
 
 #include "ErrorHandling/Assert.hpp"
@@ -275,11 +276,13 @@ namespace mock {
     // for slicing whole blocks together
     static inline slice_type slice(type& data, std::size_t start,
                                    std::size_t size) {
-      return slice_type(&data[start], &data[start + size]);
+      const auto first = data.begin() + static_cast<std::ptrdiff_t>(start);
+      return slice_type(first, first + static_cast<std::ptrdiff_t>(size));
     }
     static inline const_slice_type slice(type const& data, std::size_t start,
                                          std::size_t size) {
-      return const_slice_type(&data[start], &data[start + size]);
+      const auto first = data.begin() + static_cast<std::ptrdiff_t>(start);
+      return const_slice_type(first, first + static_cast<std::ptrdiff_t>(size));
     }
   };
   /// [vector_datatrait]

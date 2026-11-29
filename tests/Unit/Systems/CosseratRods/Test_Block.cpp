@@ -1346,7 +1346,7 @@ namespace unique {
         CHECK_ITERABLE_APPROX(
             model.slice<typename VCPV::VarOnNode>(1UL),
             DataVectorSlice(&node_variable[end_idx + 1UL],
-                            &node_variable[node_variable.size()]));
+                            node_variable.data() + node_variable.size()));
         CHECK_ITERABLE_APPROX(
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnNode>(0UL),
@@ -1355,7 +1355,7 @@ namespace unique {
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnNode>(1UL),
             DataVectorConstSlice(&node_variable[end_idx + 1UL],
-                                 &node_variable[node_variable.size()]));
+                                 node_variable.data() + node_variable.size()));
 
         CHECK(node_variable[end_idx] != approx(3.14159));
         fill_ghosts_placed<typename Model::OnNode>(model);
@@ -1379,7 +1379,7 @@ namespace unique {
         CHECK_ITERABLE_APPROX(
             model.slice<typename VCPV::VarOnElement>(1UL),
             DataVectorSlice(&element_variable[end_idx + 2UL],
-                            &element_variable[element_variable.size()]));
+                            element_variable.data() + element_variable.size()));
         CHECK_ITERABLE_APPROX(static_cast<decltype(model) const&>(model)
                                   .slice<typename VCPV::VarOnElement>(0UL),
                               DataVectorConstSlice(&element_variable[0UL],
@@ -1388,7 +1388,7 @@ namespace unique {
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnElement>(1UL),
             DataVectorConstSlice(&element_variable[end_idx + 2UL],
-                                 &element_variable[element_variable.size()]));
+                                 element_variable.data() + element_variable.size()));
 
         CHECK(element_variable[end_idx] != approx(3.14159));
         CHECK(element_variable[end_idx + 1UL] != approx(3.14159));
@@ -1412,7 +1412,7 @@ namespace unique {
         CHECK_ITERABLE_APPROX(
             model.slice<typename VCPV::VarOnVoronoi>(1UL),
             DataVectorSlice(&voronoi_variable[end_idx + 3UL],
-                            &voronoi_variable[voronoi_variable.size()]));
+                            voronoi_variable.data() + voronoi_variable.size()));
 
         CHECK_ITERABLE_APPROX(static_cast<decltype(model) const&>(model)
                                   .slice<typename VCPV::VarOnVoronoi>(0UL),
@@ -1422,7 +1422,7 @@ namespace unique {
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnVoronoi>(1UL),
             DataVectorConstSlice(&voronoi_variable[end_idx + 3UL],
-                                 &voronoi_variable[voronoi_variable.size()]));
+                                 voronoi_variable.data() + voronoi_variable.size()));
 
         CHECK(voronoi_variable[end_idx] != approx(3.14159));
         CHECK(voronoi_variable[end_idx + 1UL] != approx(3.14159));
@@ -1545,7 +1545,7 @@ namespace unique {
         CHECK_ITERABLE_APPROX(
             model.slice<typename VCPV::VarOnNode>(1UL),
             DataVectorSlice(&node_variable[end_idx + 1UL],
-                            &node_variable[node_variable.size()]));
+                            node_variable.data() + node_variable.size()));
         CHECK_ITERABLE_APPROX(
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnNode>(0UL),
@@ -1554,7 +1554,7 @@ namespace unique {
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnNode>(1UL),
             DataVectorConstSlice(&node_variable[end_idx + 1UL],
-                                 &node_variable[node_variable.size()]));
+                                 node_variable.data() + node_variable.size()));
 
         // the part between rod 1 and 2 should be zerod
         // in this case we explicitly request the node to be non-default, say
@@ -1571,7 +1571,7 @@ namespace unique {
         CHECK_ITERABLE_APPROX(
             model.slice<typename VCPV::VarOnElement>(1UL),
             DataVectorSlice(&element_variable[end_idx + 2UL],
-                            &element_variable[element_variable.size()]));
+                            element_variable.data() + element_variable.size()));
         CHECK_ITERABLE_APPROX(static_cast<decltype(model) const&>(model)
                                   .slice<typename VCPV::VarOnElement>(0UL),
                               DataVectorConstSlice(&element_variable[0UL],
@@ -1580,7 +1580,7 @@ namespace unique {
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnElement>(1UL),
             DataVectorConstSlice(&element_variable[end_idx + 2UL],
-                                 &element_variable[element_variable.size()]));
+                                 element_variable.data() + element_variable.size()));
 
         CHECK(element_variable[end_idx] == approx(3.14159));
         CHECK(element_variable[end_idx + 1UL] == approx(3.14159));
@@ -1595,7 +1595,7 @@ namespace unique {
         CHECK_ITERABLE_APPROX(
             model.slice<typename VCPV::VarOnVoronoi>(1UL),
             DataVectorSlice(&voronoi_variable[end_idx + 3UL],
-                            &voronoi_variable[voronoi_variable.size()]));
+                            voronoi_variable.data() + voronoi_variable.size()));
 
         CHECK_ITERABLE_APPROX(static_cast<decltype(model) const&>(model)
                                   .slice<typename VCPV::VarOnVoronoi>(0UL),
@@ -1605,7 +1605,7 @@ namespace unique {
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnVoronoi>(1UL),
             DataVectorConstSlice(&voronoi_variable[end_idx + 3UL],
-                                 &voronoi_variable[voronoi_variable.size()]));
+                                 voronoi_variable.data() + voronoi_variable.size()));
 
         CHECK(voronoi_variable[end_idx] == approx(3.14159));
         CHECK(voronoi_variable[end_idx + 1UL] == approx(3.14159));
@@ -1885,12 +1885,12 @@ namespace unique {
         CHECK_ITERABLE_APPROX(
             model.slice<typename VCPV::VarOnNode>(2UL),
             DataVectorSlice(&node_variable[second_end_idx + 1UL],
-                            &node_variable[node_variable.size()]));
+                            node_variable.data() + node_variable.size()));
         CHECK_ITERABLE_APPROX(
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnNode>(2UL),
             DataVectorConstSlice(&node_variable[second_end_idx + 1UL],
-                                 &node_variable[node_variable.size()]));
+                                 node_variable.data() + node_variable.size()));
 
         CHECK(node_variable[first_end_idx] == approx(3.14159));
         CHECK(node_variable[second_end_idx] != approx(3.14159));
@@ -1929,12 +1929,12 @@ namespace unique {
         CHECK_ITERABLE_APPROX(
             model.slice<typename VCPV::VarOnElement>(2UL),
             DataVectorSlice(&element_variable[second_end_idx + 2UL],
-                            &element_variable[element_variable.size()]));
+                            element_variable.data() + element_variable.size()));
         CHECK_ITERABLE_APPROX(
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnElement>(2UL),
             DataVectorConstSlice(&element_variable[second_end_idx + 2UL],
-                                 &element_variable[element_variable.size()]));
+                                 element_variable.data() + element_variable.size()));
 
         CHECK(element_variable[first_end_idx] == approx(3.14159));
         CHECK(element_variable[first_end_idx + 1UL] == approx(3.14159));
@@ -1973,12 +1973,12 @@ namespace unique {
         CHECK_ITERABLE_APPROX(
             model.slice<typename VCPV::VarOnVoronoi>(2UL),
             DataVectorSlice(&voronoi_variable[second_end_idx + 3UL],
-                            &voronoi_variable[voronoi_variable.size()]));
+                            voronoi_variable.data() + voronoi_variable.size()));
         CHECK_ITERABLE_APPROX(
             static_cast<decltype(model) const&>(model)
                 .slice<typename VCPV::VarOnVoronoi>(2UL),
             DataVectorConstSlice(&voronoi_variable[second_end_idx + 3UL],
-                                 &voronoi_variable[voronoi_variable.size()]));
+                                 voronoi_variable.data() + voronoi_variable.size()));
 
         CHECK(voronoi_variable[first_end_idx] == approx(3.14159));
         CHECK(voronoi_variable[first_end_idx + 1UL] == approx(3.14159));
