@@ -93,6 +93,7 @@ jobs:
             -D CMAKE_TOOLCHAIN_FILE="${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" \
             -D BUILD_TESTING=${{ matrix.run_tests }} \
             -D ASAN=${{ matrix.asan }} \
+            -D ELASTICA_BLAZE_CACHE_SIZE="${{ runner.os == 'Linux' && '6291456' || '' }}" \
             -D UBSAN_UNDEFINED=${{ matrix.ubsan }} \
             -D ELASTICA_BUILD_BENCHMARKS=OFF \
             -D ELASTICA_BUILD_EXAMPLES=OFF \

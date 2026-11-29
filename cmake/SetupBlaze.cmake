@@ -2,6 +2,7 @@
 # Obtained with thanks from https://github.com/sxs-collaboration/spectre
 
 option(USE_SLEEF "Use Sleef to add more vectorized instructions." OFF)
+set(ELASTICA_BLAZE_CACHE_SIZE "" CACHE STRING "Override Blaze's cache size in bytes")
 
 log_info("Finding Blaze")
 
@@ -17,6 +18,10 @@ file(APPEND "${CMAKE_BINARY_DIR}/BuildInformation.txt"
 
 add_library(Blaze INTERFACE IMPORTED)
 target_link_libraries(Blaze INTERFACE blaze::blaze)
+
+if (NOT ELASTICA_BLAZE_CACHE_SIZE STREQUAL "")
+    target_compile_definitions(Blaze INTERFACE BLAZE_CACHE_SIZE=${ELASTICA_BLAZE_CACHE_SIZE}UL)
+endif ()
 
 set(_BLAZE_USE_SLEEF 0)
 
