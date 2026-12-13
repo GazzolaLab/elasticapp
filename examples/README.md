@@ -98,6 +98,8 @@ Some examples provide additional file or link to published paper for a complete 
         * Analytical comparisons
         * Frequency-response post-processing
 
+* [Wilberforce pendulum](./wilberforce) — coupled axial and torsional oscillations of a loaded helical spring, with a 3D animation.
+
 ### Rod Assembly
 
 * [`tutorial_single_rod`](./tutorial_single_rod)
